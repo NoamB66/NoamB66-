@@ -1,15 +1,11 @@
 package com.example.october7th;
 
-import static android.view.View.INVISIBLE;
-import static android.view.View.VISIBLE;
-
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.Switch;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -17,6 +13,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.widget.EditText;
+
+import java.util.Random;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
@@ -24,6 +23,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     TextView tvUserName;
     Button btnSendMessage;
     Button btnFollow;
+    EditText PlaceToGuess;
+    Button btnCheck, btnNewGame;
+    TextView textMessage, textCounter;
+
+    int randomNumber;
+    int counter = 0;
+    boolean gameFinished = false;
 
 
     @Override
@@ -37,40 +43,55 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return insets;
         });
 
-        swVerity = findViewById(R.id.Verity);
-        swVerity.setOnCheckedChangeListener(this);
-        tvUserName = findViewById(R.id.tvUserName);
-        btnSendMessage = findViewById(R.id.btnSendMessage);
-        btnFollow = findViewById(R.id.btnFollow);
 
+
+        PlaceToGuess = findViewById(R.id.PlaceToGuess);
+        btnCheck = findViewById(R.id.btnCheck);
+        btnNewGame = findViewById(R.id.btnNewGame);
+        textCounter = findViewById(R.id.textCounter);
+        textMessage = findViewById(R.id.textMessage);
         btnSendMessage.setOnClickListener(this);
         btnFollow.setOnClickListener(this);
     }
-//d
+    public void newGame() {
+        randomNumber = new Random().nextInt(100) + 1;
+
+        counter = 0;
+        gameFinished = false;
+
+        PlaceToGuess.setText("");
+        textMessage.setText("משחק חדש! נסה לנחש את המספר");
+        textCounter.setText("מספר ניסיונות: 0");
+
+        btnCheck.setEnabled(true);
+    }
+
     @Override
     public void onClick(View v) {
-        if (v.getId() == R.id.btnSendMessage) {
-            Toast.makeText(this, R.string.opening_chat, Toast.LENGTH_SHORT).show();
+        if(v==btnNewGame){
+            newGame();
         }
+        if(v==btnCheck){
+            int guess = 0;
 
-        if (v.getId() == R.id.btnFollow) {
-            Toast.makeText(this, R.string.started_following, Toast.LENGTH_SHORT).show();
-            btnFollow.setText(R.string.following);
+            if (guess > randomNumber) {
+                textMessage.setText("המספר גדול מדי, נסה מספר קטן יותר");
+            }
+            else if (guess < randomNumber) {
+                textMessage.setText("המספר קטן מדי, נסה מספר גדול יותר");
+            }
+            else {
+                textMessage.setText("כל הכבוד! גילית את המספר הנכון ב"+ counter + "ניסיונות");
+            }
+            counter++;
+            textCounter.setText("מספר ניסיונות: " + counter);
         }
 
     }
 
     @Override
-    public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
-        btnSendMessage.setVisibility(INVISIBLE);
+    public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
 
-        if(b){
-            btnSendMessage.setVisibility(VISIBLE);
-            Toast.makeText(this, "true", Toast.LENGTH_SHORT).show();
-        }
-        else{
-            btnSendMessage.setVisibility(INVISIBLE);
-            Toast.makeText(this, "false", Toast.LENGTH_SHORT).show();
-        }
     }
+//d
 }

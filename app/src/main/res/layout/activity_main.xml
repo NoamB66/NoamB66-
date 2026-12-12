@@ -1,89 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F1EA"
-    tools:context=".MainActivity">
-
-    <LinearLayout
-        android:id="@+id/main"
+    android:orientation="vertical"
+    android:id="@+id/main"
+    android:gravity="center"
+    android:padding="25dp">
+    <EditText
+        android:id="@+id/PlaceToGuess"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:hint="הכנס מספר"
+        android:inputType="number"
+        android:gravity="center"/>
 
-        <Switch
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:id="@+id/Verity"
-            android:text="Verity"/>
+    <Button
+        android:id="@+id/btnCheck"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="בדוק ניחוש"/>
 
-        <TextView
-            android:id="@+id/tvUserName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/user_name"
-            android:textSize="24sp" />
+    <TextView
+        android:id="@+id/textMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="בהצלחה!"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_marginTop="20dp"/>
 
-        <Button
-            android:id="@+id/btnSendMessage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/send_message" />
 
-        <Button
-            android:id="@+id/btnFollow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/follow" />
+    <TextView
+        android:id="@+id/textCounter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="מספר ניסיונות: 0"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:layout_marginTop="15dp"/>
 
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="סיפורו של רמי דוידיאן"
-            android:textSize="26sp"
-            android:textColor="#23395B"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginTop="20dp"
-            android:padding="12dp" />
+    <Button
+        android:id="@+id/btnNewGame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="משחק חדש"
+        android:layout_marginTop="20dp"/>
 
-        <ImageView
-            android:id="@+id/ivMemory"
-            android:layout_width="385dp"
-            android:layout_height="173dp"
-            android:layout_margin="16dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/rami" />
-
-        <TextView
-            android:id="@+id/tvMessage"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
-            android:padding="12dp"
-            android:text="רמי דוידיאן יצא בבוקר ה-7 באוקטובר 2023 מביתו שבפטיש אל אזור המסיבה ברעים, בעקבות שיחת טלפון שביקשה עזרה בחילוץ צעירים.\nבמשך שעות ארוכות, תחת אש תופת של מחבלים ובתושייה יוצאת דופן, הוא נכנס ויצא שוב ושוב משטח האסון ברכבו הפרטי.\nבאחד המקרים הבולטים הוא התחזה לאיש חמאס בערבית והצליח לשכנע מחבלים לשחרר צעירה שהחזיקו בשבי.\nבמעשי הגבורה המופלאים שלו הציל רמי את חייהם של עשרות רבות של צעירים וצעירות."
-            android:textColor="#333333"
-            android:textSize="18sp" />
-
-        <TextView
-            android:id="@+id/tvPersonalChoice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:padding="12dp"
-            android:textColor="#23395B"
-            android:textSize="16sp"
-            android:textStyle="italic"
-            android:text="בחרתי בסיפור של רמי דוידיאן כיוון שכששמעתי את הסיפור שלו בפעם הראשונה הרגשתי גאווה ורגש ואפילו עשיתי עליו פרזנטציה בכיתה לשיעור. הסיפור של רמי הביא לי המון השראה ואני שמח שיצא לי ללמוד על הסיפור שלו." />
-
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>
