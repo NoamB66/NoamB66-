@@ -1,10 +1,10 @@
 package com.example.october7th;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -17,20 +17,15 @@ import android.widget.EditText;
 
 import java.util.Random;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
+public class MainActivity extends AppCompatActivity {
 
-    Switch swVerity;
-    TextView tvUserName;
-    Button btnSendMessage;
-    Button btnFollow;
-    EditText PlaceToGuess;
+    private static final String TAG = "Rinat";
+    EditText etPlaceToGuess;
     Button btnCheck, btnNewGame;
-    TextView textMessage, textCounter;
+    TextView tvMessage, tvCounter;
 
     int randomNumber;
-    int counter = 0;
-    boolean gameFinished = false;
-
+    int counter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,55 +38,64 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return insets;
         });
 
+        initViews();
+        setListeners();
 
+        newGame();
+    }
 
-        PlaceToGuess = findViewById(R.id.PlaceToGuess);
+    private void setListeners() {
+        btnCheck.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                checkGuess();
+            }
+        });
+        btnNewGame.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                newGame();
+            }
+        });
+    }
+
+    private void checkGuess() {
+        counter++;
+
+        int guess = Integer.parseInt(etPlaceToGuess.getText().toString());
+
+        Log.d(TAG,"ניסיון משפר"+ counter + "המספר שניחשנו " + guess);
+
+        if (guess > randomNumber) {
+            tvMessage.setText("המספר גדול מדי, נסה מספר קטן יותר");
+        }
+        else if (guess < randomNumber) {
+            tvMessage.setText("המספר קטן מדי, נסה מספר גדול יותר");
+        }
+        else {
+            tvMessage.setText("כל הכבוד! גילית את המספר הנכון ב"+ counter + "ניסיונות");
+        }
+        tvCounter.setText("מספר ניסיונות: " + counter);
+    }
+
+    private void initViews() {
+        etPlaceToGuess = findViewById(R.id.PlaceToGuess);
         btnCheck = findViewById(R.id.btnCheck);
         btnNewGame = findViewById(R.id.btnNewGame);
-        textCounter = findViewById(R.id.textCounter);
-        textMessage = findViewById(R.id.textMessage);
-        btnSendMessage.setOnClickListener(this);
-        btnFollow.setOnClickListener(this);
+        tvCounter = findViewById(R.id.textCounter);
+        tvMessage = findViewById(R.id.textMessage);
     }
+
     public void newGame() {
         randomNumber = new Random().nextInt(100) + 1;
+        Log.d(TAG,randomNumber+"");
 
         counter = 0;
-        gameFinished = false;
 
-        PlaceToGuess.setText("");
-        textMessage.setText("משחק חדש! נסה לנחש את המספר");
-        textCounter.setText("מספר ניסיונות: 0");
+        etPlaceToGuess.setText("");
+        tvMessage.setText("משחק חדש! נסה לנחש את המספר");
+        tvCounter.setText("מספר ניסיונות: 0");
 
         btnCheck.setEnabled(true);
     }
-
-    @Override
-    public void onClick(View v) {
-        if(v==btnNewGame){
-            newGame();
-        }
-        if(v==btnCheck){
-            int guess = 0;
-
-            if (guess > randomNumber) {
-                textMessage.setText("המספר גדול מדי, נסה מספר קטן יותר");
-            }
-            else if (guess < randomNumber) {
-                textMessage.setText("המספר קטן מדי, נסה מספר גדול יותר");
-            }
-            else {
-                textMessage.setText("כל הכבוד! גילית את המספר הנכון ב"+ counter + "ניסיונות");
-            }
-            counter++;
-            textCounter.setText("מספר ניסיונות: " + counter);
-        }
-
-    }
-
-    @Override
-    public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
-
-    }
-//d
 }
